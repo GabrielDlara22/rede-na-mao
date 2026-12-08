@@ -1,0 +1,11 @@
+{
+  "name": "rede-na-mao",
+  "version": "1.0.0",
+  "description": "Simulador de redes no navegador: monte a rede arrastando equipamentos, configure IP, VLAN, DHCP, DNS, rotas e NAT, e teste com ping e tracert. Com missões que ensinam do cabo à internet. Zero dependências.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "start": "node scripts/serve.js", "test": "node --test" },
+  "engines": { "node": ">=18" },
+  "keywords": ["redes", "simulador", "vlan", "dhcp", "dns", "roteamento", "ensino", "ti"]
+}

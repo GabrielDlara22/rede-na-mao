@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rede na Mão — simulador de redes com missões</title>
+  <meta name="description" content="Monte uma rede arrastando PCs, switches, roteadores e servidores. Configure IP, VLAN, DHCP, DNS, rotas e NAT e teste com ping e tracert. Missões do primeiro cabo até a internet." />
+  <meta name="theme-color" content="#0f1720" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="src/ui/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icon.svg" alt="" width="34" height="34" /><div><strong>Rede na Mão</strong><small>monte, configure e teste uma rede de verdade</small></div></div>
+    <nav class="actions">
+      <button class="btn primary" data-act="missions">🎯 Missões <span id="doneCount" class="count"></span></button>
+      <button class="btn" data-act="free">🧪 Modo livre</button>
+      <button class="btn ghost" data-act="export">⬇️ Exportar</button>
+      <button class="btn ghost" data-act="import">⬆️ Importar</button>
+      <button class="btn ghost" data-act="help">❔ Como usar</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden />
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="left">
+      <section class="card mission" id="mission"></section>
+      <section class="card">
+        <h3>Equipamentos <small>clique para adicionar</small></h3>
+        <div class="palette" id="palette"></div>
+      </section>
+    </aside>
+
+    <section class="center">
+      <div class="toolbar">
+        <button class="tool" data-tool="select" aria-pressed="true">🖱️ Mover</button>
+        <button class="tool" data-tool="cable" aria-pressed="false">🔌 Cabo</button>
+        <button class="tool" data-tool="ping" aria-pressed="false">📨 Testar ping</button>
+        <span class="grow"></span>
+        <span class="status" id="toolStatus">Arraste para mover. Dois cliques num computador abrem o terminal.</span>
+      </div>
+      <div class="stage" id="stage"><svg id="canvas" viewBox="0 0 1200 620" role="application" aria-label="Área de montagem da rede"></svg></div>
+      <div class="problems" id="problems"></div>
+    </section>
+
+    <aside class="right card" id="panel"></aside>
+  </main>
+
+  <div class="term" id="term" hidden>
+    <header><span id="termTitle">Prompt de Comando</span><button class="x" data-act="closeTerm" aria-label="Fechar">✕</button></header>
+    <pre id="termOut" aria-live="polite"></pre>
+    <label class="prompt"><span id="termPrompt">C:\&gt;</span><input id="termIn" autocomplete="off" spellcheck="false" aria-label="Comando" /></label>
+  </div>
+
+  <dialog id="missionsDlg" class="dlg">
+    <header><h2>🎯 Missões</h2><button class="x" data-close>✕</button></header>
+    <div id="missionList" class="mlist"></div>
+  </dialog>
+
+  <dialog id="helpDlg" class="dlg">
+    <header><h2>❔ Como usar</h2><button class="x" data-close>✕</button></header>
+    <div class="help">
+      <p><b>Adicionar:</b> clique num equipamento na lista da esquerda. <b>Mover:</b> arraste. <b>Excluir:</b> selecione e aperte <kbd>Delete</kbd>.</p>
+      <p><b>Ligar cabos:</b> escolha 🔌 Cabo e clique nos dois equipamentos. A porta livre é escolhida sozinha; para trocar, clique no cabo.</p>
+      <p><b>Configurar:</b> clique no equipamento e use o painel da direita (IP, VLAN, DHCP, rotas...).</p>
+      <p><b>Testar:</b> dois cliques num computador abrem o terminal (ping, tracert, ipconfig, nslookup, navegar, dir). Ou use 📨 Testar ping e clique na origem e no destino para ver o pacote andando.</p>
+      <p><b>Cores dos cabos:</b> cinza = VLAN 1, colorido = outra VLAN, roxo tracejado = trunk (leva várias VLANs).</p>
+      <p>Tudo fica salvo neste navegador. Use Exportar para guardar ou mandar a sua rede para alguém.</p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="src/ui/app.js"></script>
+</body>
+</html>
